@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clean World Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Header Bar -->
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <div class="logo">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                    <circle cx="16" cy="16" r="14" stroke="#34d399" stroke-width="2.5" fill="none"/>
+                    <path d="M10 18c2-4 4-6 6-6s4 2 6 6" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M16 12V8" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M16 12c2-1 4 0 5 2" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                    <path d="M16 12c-2-1-4 0-5 2" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                </svg>
+                <h1>Clean World Dashboard</h1>
+            </div>
+            <span class="subtitle">Global Sustainability & Green Transition Monitor</span>
+        </div>
+        <div class="top-bar-right">
+            <div class="status-badge live">
+                <span class="pulse"></span>
+                LIVE DATA
+            </div>
+            <div class="last-updated">Updated: March 2026</div>
+        </div>
+    </header>
+
+    <!-- Sheet Tabs -->
+    <nav class="sheet-tabs">
+        <button class="sheet-tab active" data-sheet="overview">
+            <svg viewBox="0 0 20 20" width="16" height="16"><rect x="2" y="2" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.8"/><rect x="11" y="2" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.6"/><rect x="2" y="11" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.6"/><rect x="11" y="11" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.4"/></svg>
+            Overview
+        </button>
+        <button class="sheet-tab" data-sheet="energy">
+            <svg viewBox="0 0 20 20" width="16" height="16"><path d="M11 1L5 11h4l-2 8 8-10h-4l2-8z" fill="currentColor"/></svg>
+            Clean Energy
+        </button>
+        <button class="sheet-tab" data-sheet="emissions">
+            <svg viewBox="0 0 20 20" width="16" height="16"><circle cx="10" cy="12" r="6" fill="currentColor" opacity="0.3"/><circle cx="10" cy="10" r="4" fill="currentColor" opacity="0.5"/><circle cx="10" cy="8" r="2.5" fill="currentColor" opacity="0.8"/></svg>
+            Carbon & Emissions
+        </button>
+        <button class="sheet-tab" data-sheet="pollution">
+            <svg viewBox="0 0 20 20" width="16" height="16"><path d="M3 14c0-3 2-5 4-6s4-1 6 0 4 3 4 6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M2 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Air & Water Quality
+        </button>
+        <button class="sheet-tab" data-sheet="cleantech">
+            <svg viewBox="0 0 20 20" width="16" height="16"><rect x="3" y="8" width="4" height="9" rx="1" fill="currentColor" opacity="0.5"/><rect x="8" y="5" width="4" height="12" rx="1" fill="currentColor" opacity="0.7"/><rect x="13" y="2" width="4" height="15" rx="1" fill="currentColor" opacity="0.9"/></svg>
+            Clean Tech
+        </button>
+        <button class="sheet-tab" data-sheet="biodiversity">
+            <svg viewBox="0 0 20 20" width="16" height="16"><path d="M10 2c3 2 5 5 5 8s-2 5-5 8c-3-3-5-5-5-8s2-6 5-8z" fill="currentColor" opacity="0.7"/><path d="M10 2v16" stroke="white" stroke-width="1" opacity="0.5"/></svg>
+            Biodiversity
+        </button>
+        <button class="sheet-tab" data-sheet="policy">
+            <svg viewBox="0 0 20 20" width="16" height="16"><rect x="4" y="2" width="12" height="16" rx="2" fill="currentColor" opacity="0.3"/><path d="M7 6h6M7 9h6M7 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Policy & Goals
+        </button>
+    </nav>
+
+    <!-- Dashboard Content Area -->
+    <main class="dashboard-content">
+
+        <!-- SHEET: Overview -->
+        <section class="sheet active" id="sheet-overview">
+            <div class="sheet-header">
+                <h2>Global Sustainability Overview</h2>
+                <p>Key metrics tracking humanity's progress toward a cleaner world</p>
+            </div>
+            <div class="kpi-row">
+                <div class="kpi-card green">
+                    <div class="kpi-icon">
+                        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="#34d399"/></svg>
+                    </div>
+                    <div class="kpi-data">
+                        <span class="kpi-value">38.2%</span>
+                        <span class="kpi-label">Global Renewable Share</span>
+                        <span class="kpi-change positive">+3.1% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card blue">
+                    <div class="kpi-icon">
+                        <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="9" fill="none" stroke="#60a5fa" stroke-width="2"/><path d="M12 7v5l3 3" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/></svg>
+                    </div>
+                    <div class="kpi-data">
+                        <span class="kpi-value">36.8 Gt</span>
+                        <span class="kpi-label">Global CO₂ Emissions</span>
+                        <span class="kpi-change negative">+0.4% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card purple">
+                    <div class="kpi-icon">
+                        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z" fill="none" stroke="#a78bfa" stroke-width="2"/><path d="M8 12l3 3 5-6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="kpi-data">
+                        <span class="kpi-value">$1.77T</span>
+                        <span class="kpi-label">Clean Energy Investment</span>
+                        <span class="kpi-change positive">+12% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card amber">
+                    <div class="kpi-icon">
+                        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3c-1 4-4 6-4 10a4 4 0 008 0c0-4-3-6-4-10z" fill="#fbbf24"/></svg>
+                    </div>
+                    <div class="kpi-data">
+                        <span class="kpi-value">1.28°C</span>
+                        <span class="kpi-label">Temp Anomaly (vs Pre-Ind.)</span>
+                        <span class="kpi-change negative">+0.05°C YoY</span>
+                    </div>
+                </div>
+            </div>
+            <div class="kpi-row">
+                <div class="kpi-card teal">
+                    <div class="kpi-icon">
+                        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 17h18M5 13c2-3 4-5 7-5s5 2 7 5" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/></svg>
+                    </div>
+                    <div class="kpi-data">
+                        <span class="kpi-value">44M+</span>
+                        <span class="kpi-label">EVs on Roads Globally</span>
+                        <span class="kpi-change positive">+31% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card rose">
+                    <div class="kpi-icon">
+                        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 21c-4-4-8-7-8-11a4 4 0 018 0 4 4 0 018 0c0 4-4 7-8 11z" fill="#fb7185"/></svg>
+                    </div>
+                    <div class="kpi-data">
+                        <span class="kpi-value">17.3%</span>
+                        <span class="kpi-label">Protected Land Area</span>
+                        <span class="kpi-change positive">+0.8% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card indigo">
+                    <div class="kpi-icon">
+                        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2v4M4.93 4.93l2.83 2.83M2 12h4M4.93 19.07l2.83-2.83M12 18v4M16.24 16.24l2.83 2.83M18 12h4M16.24 7.76l2.83-2.83" stroke="#818cf8" stroke-width="2" stroke-linecap="round"/></svg>
+                    </div>
+                    <div class="kpi-data">
+                        <span class="kpi-value">1,418 GW</span>
+                        <span class="kpi-label">Solar Capacity Installed</span>
+                        <span class="kpi-change positive">+24% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card emerald">
+                    <div class="kpi-icon">
+                        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M21 12c0 5-4 9-9 9s-9-4-9-9 4-9 9-9" stroke="#34d399" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M21 3v6h-6" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                    </div>
+                    <div class="kpi-data">
+                        <span class="kpi-value">142</span>
+                        <span class="kpi-label">Net-Zero Pledged Nations</span>
+                        <span class="kpi-change positive">+6 in 2025</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-grid two-col">
+                <div class="chart-card">
+                    <h3>Global Energy Mix Transition</h3>
+                    <p class="chart-subtitle">Share of electricity generation by source (%)</p>
+                    <canvas id="overviewEnergyMix"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Global Temperature Anomaly</h3>
+                    <p class="chart-subtitle">°C above pre-industrial baseline (1850–1900)</p>
+                    <canvas id="overviewTempAnomaly"></canvas>
+                </div>
+            </div>
+            <div class="chart-grid two-col">
+                <div class="chart-card">
+                    <h3>Annual Clean Energy Investment</h3>
+                    <p class="chart-subtitle">Trillions USD</p>
+                    <canvas id="overviewInvestment"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Sustainability Score by Region</h3>
+                    <p class="chart-subtitle">Composite index (0–100) across energy, waste, air quality, policy</p>
+                    <canvas id="overviewRegionScore"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHEET: Clean Energy -->
+        <section class="sheet" id="sheet-energy">
+            <div class="sheet-header">
+                <h2>Clean Energy Transition</h2>
+                <p>Tracking the global shift to renewable and low-carbon energy sources</p>
+            </div>
+            <div class="kpi-row">
+                <div class="kpi-card green">
+                    <div class="kpi-data">
+                        <span class="kpi-value">3,890 GW</span>
+                        <span class="kpi-label">Total Renewable Capacity</span>
+                        <span class="kpi-change positive">+18% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card blue">
+                    <div class="kpi-data">
+                        <span class="kpi-value">1,418 GW</span>
+                        <span class="kpi-label">Solar PV Installed</span>
+                        <span class="kpi-change positive">+24% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card purple">
+                    <div class="kpi-data">
+                        <span class="kpi-value">981 GW</span>
+                        <span class="kpi-label">Wind Power Installed</span>
+                        <span class="kpi-change positive">+13% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card teal">
+                    <div class="kpi-data">
+                        <span class="kpi-value">$0.044/kWh</span>
+                        <span class="kpi-label">Solar LCOE (Global Avg)</span>
+                        <span class="kpi-change positive">-8% YoY</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-grid two-col">
+                <div class="chart-card">
+                    <h3>Renewable Capacity Growth by Source</h3>
+                    <p class="chart-subtitle">Cumulative installed capacity (GW)</p>
+                    <canvas id="energyCapacity"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Levelized Cost of Energy</h3>
+                    <p class="chart-subtitle">USD per kWh — renewables vs fossil fuels</p>
+                    <canvas id="energyLCOE"></canvas>
+                </div>
+            </div>
+            <div class="chart-grid two-col">
+                <div class="chart-card">
+                    <h3>Top 10 Countries by Renewable Capacity</h3>
+                    <p class="chart-subtitle">GW installed (2025)</p>
+                    <canvas id="energyCountries"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Energy Storage Deployments</h3>
+                    <p class="chart-subtitle">Annual battery storage additions (GWh)</p>
+                    <canvas id="energyStorage"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHEET: Carbon & Emissions -->
+        <section class="sheet" id="sheet-emissions">
+            <div class="sheet-header">
+                <h2>Carbon & Greenhouse Gas Emissions</h2>
+                <p>Monitoring global emissions trajectories and decarbonization progress</p>
+            </div>
+            <div class="kpi-row">
+                <div class="kpi-card amber">
+                    <div class="kpi-data">
+                        <span class="kpi-value">36.8 Gt</span>
+                        <span class="kpi-label">CO₂ Emissions (2025)</span>
+                        <span class="kpi-change negative">+0.4% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card green">
+                    <div class="kpi-data">
+                        <span class="kpi-value">4.5 t</span>
+                        <span class="kpi-label">Per Capita (Global Avg)</span>
+                        <span class="kpi-change positive">-1.2% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card purple">
+                    <div class="kpi-data">
+                        <span class="kpi-value">423 ppm</span>
+                        <span class="kpi-label">Atmospheric CO₂</span>
+                        <span class="kpi-change negative">+2.1 ppm YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card blue">
+                    <div class="kpi-data">
+                        <span class="kpi-value">48 MtCO₂</span>
+                        <span class="kpi-label">Carbon Captured (CCS)</span>
+                        <span class="kpi-change positive">+38% YoY</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-grid two-col">
+                <div class="chart-card">
+                    <h3>Global CO₂ Emissions Trend</h3>
+                    <p class="chart-subtitle">Gigatonnes CO₂ per year</p>
+                    <canvas id="emissionsTrend"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Emissions by Sector</h3>
+                    <p class="chart-subtitle">Share of global GHG emissions (2025)</p>
+                    <canvas id="emissionsSector"></canvas>
+                </div>
+            </div>
+            <div class="chart-grid two-col">
+                <div class="chart-card">
+                    <h3>Top Emitters — Per Capita vs Total</h3>
+                    <p class="chart-subtitle">Bubble size = total emissions</p>
+                    <canvas id="emissionsCountries"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Carbon Capture & Removal Growth</h3>
+                    <p class="chart-subtitle">MtCO₂ captured annually</p>
+                    <canvas id="emissionsCCS"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHEET: Air & Water Quality -->
+        <section class="sheet" id="sheet-pollution">
+            <div class="sheet-header">
+                <h2>Air & Water Quality</h2>
+                <p>Tracking pollution levels and environmental health across the globe</p>
+            </div>
+            <div class="kpi-row">
+                <div class="kpi-card amber">
+                    <div class="kpi-data">
+                        <span class="kpi-value">35 µg/m³</span>
+                        <span class="kpi-label">Global Avg PM2.5</span>
+                        <span class="kpi-change positive">-4% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card blue">
+                    <div class="kpi-data">
+                        <span class="kpi-value">74%</span>
+                        <span class="kpi-label">Safe Drinking Water Access</span>
+                        <span class="kpi-change positive">+1.3% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card rose">
+                    <div class="kpi-data">
+                        <span class="kpi-value">6.7M</span>
+                        <span class="kpi-label">Premature Deaths (Air)</span>
+                        <span class="kpi-change positive">-2.1% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card teal">
+                    <div class="kpi-data">
+                        <span class="kpi-value">81%</span>
+                        <span class="kpi-label">Wastewater Treated</span>
+                        <span class="kpi-change positive">+2.5% YoY</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-grid two-col">
+                <div class="chart-card">
+                    <h3>PM2.5 Levels by Region</h3>
+                    <p class="chart-subtitle">Annual mean concentration (µg/m³) — WHO guideline: 5 µg/m³</p>
+                    <canvas id="pollutionPM25"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Ocean Plastic Pollution Trends</h3>
+                    <p class="chart-subtitle">Million metric tons entering oceans annually</p>
+                    <canvas id="pollutionPlastic"></canvas>
+                </div>
+            </div>
+            <div class="chart-grid two-col">
+                <div class="chart-card">
+                    <h3>Global Air Quality Index Trend</h3>
+                    <p class="chart-subtitle">Weighted AQI (lower is better)</p>
+                    <canvas id="pollutionAQI"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Water Stress by Region</h3>
+                    <p class="chart-subtitle">% of available freshwater withdrawn annually</p>
+                    <canvas id="pollutionWater"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHEET: Clean Tech -->
+        <section class="sheet" id="sheet-cleantech">
+            <div class="sheet-header">
+                <h2>Clean Technology & Innovation</h2>
+                <p>Investment, patents, and market growth in green technology sectors</p>
+            </div>
+            <div class="kpi-row">
+                <div class="kpi-card green">
+                    <div class="kpi-data">
+                        <span class="kpi-value">$1.77T</span>
+                        <span class="kpi-label">Clean Energy Investment</span>
+                        <span class="kpi-change positive">+12% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card blue">
+                    <div class="kpi-data">
+                        <span class="kpi-value">44M+</span>
+                        <span class="kpi-label">Electric Vehicles Sold</span>
+                        <span class="kpi-change positive">+31% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card purple">
+                    <div class="kpi-data">
+                        <span class="kpi-value">84,200</span>
+                        <span class="kpi-label">Green Patents (2025)</span>
+                        <span class="kpi-change positive">+18% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card teal">
+                    <div class="kpi-data">
+                        <span class="kpi-value">15.4M</span>
+                        <span class="kpi-label">Green Jobs Created</span>
+                        <span class="kpi-change positive">+9% YoY</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-grid two-col">
+                <div class="chart-card">
+                    <h3>EV Sales Trajectory</h3>
+                    <p class="chart-subtitle">Millions of units sold per year</p>
+                    <canvas id="cleantechEV"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Green Hydrogen Production</h3>
+                    <p class="chart-subtitle">Million tonnes per year</p>
+                    <canvas id="cleantechHydrogen"></canvas>
+                </div>
+            </div>
+            <div class="chart-grid two-col">
+                <div class="chart-card">
+                    <h3>Clean Tech VC Funding by Sector</h3>
+                    <p class="chart-subtitle">Billions USD (2025)</p>
+                    <canvas id="cleantechVC"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Battery Cost Decline</h3>
+                    <p class="chart-subtitle">USD per kWh (lithium-ion pack)</p>
+                    <canvas id="cleantechBattery"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHEET: Biodiversity -->
+        <section class="sheet" id="sheet-biodiversity">
+            <div class="sheet-header">
+                <h2>Biodiversity & Ecosystems</h2>
+                <p>Status of global ecosystems, species, and conservation efforts</p>
+            </div>
+            <div class="kpi-row">
+                <div class="kpi-card green">
+                    <div class="kpi-data">
+                        <span class="kpi-value">17.3%</span>
+                        <span class="kpi-label">Protected Land Area</span>
+                        <span class="kpi-change positive">+0.8% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card blue">
+                    <div class="kpi-data">
+                        <span class="kpi-value">8.4%</span>
+                        <span class="kpi-label">Protected Ocean Area</span>
+                        <span class="kpi-change positive">+1.1% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card rose">
+                    <div class="kpi-data">
+                        <span class="kpi-value">44,000+</span>
+                        <span class="kpi-label">Threatened Species</span>
+                        <span class="kpi-change negative">+1,200 YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card amber">
+                    <div class="kpi-data">
+                        <span class="kpi-value">69%</span>
+                        <span class="kpi-label">Wildlife Population Decline</span>
+                        <span class="kpi-change negative">Since 1970</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-grid two-col">
+                <div class="chart-card">
+                    <h3>Living Planet Index</h3>
+                    <p class="chart-subtitle">Average decline in monitored wildlife populations (1970 = 100)</p>
+                    <canvas id="bioLPI"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Protected Areas Growth</h3>
+                    <p class="chart-subtitle">% of total land and ocean under protection</p>
+                    <canvas id="bioProtected"></canvas>
+                </div>
+            </div>
+            <div class="chart-grid two-col">
+                <div class="chart-card">
+                    <h3>Deforestation Rate</h3>
+                    <p class="chart-subtitle">Million hectares of tree cover lost per year</p>
+                    <canvas id="bioDeforestation"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Threatened Species by Group</h3>
+                    <p class="chart-subtitle">Number of species on IUCN Red List (2025)</p>
+                    <canvas id="bioSpecies"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHEET: Policy & Goals -->
+        <section class="sheet" id="sheet-policy">
+            <div class="sheet-header">
+                <h2>Policy & Sustainable Development Goals</h2>
+                <p>Tracking global commitments, treaties, and SDG progress</p>
+            </div>
+            <div class="kpi-row">
+                <div class="kpi-card green">
+                    <div class="kpi-data">
+                        <span class="kpi-value">142</span>
+                        <span class="kpi-label">Net-Zero Pledged Nations</span>
+                        <span class="kpi-change positive">+6 in 2025</span>
+                    </div>
+                </div>
+                <div class="kpi-card blue">
+                    <div class="kpi-data">
+                        <span class="kpi-value">78</span>
+                        <span class="kpi-label">Carbon Pricing Systems</span>
+                        <span class="kpi-change positive">+5 YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card purple">
+                    <div class="kpi-data">
+                        <span class="kpi-value">$104B</span>
+                        <span class="kpi-label">Carbon Market Revenue</span>
+                        <span class="kpi-change positive">+21% YoY</span>
+                    </div>
+                </div>
+                <div class="kpi-card amber">
+                    <div class="kpi-data">
+                        <span class="kpi-value">15%</span>
+                        <span class="kpi-label">SDGs On Track</span>
+                        <span class="kpi-change negative">85% off track</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-grid two-col">
+                <div class="chart-card">
+                    <h3>Net-Zero Commitments Timeline</h3>
+                    <p class="chart-subtitle">Cumulative nations with net-zero pledges by target year</p>
+                    <canvas id="policyNetZero"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Carbon Price Comparison</h3>
+                    <p class="chart-subtitle">USD per tonne CO₂ — major markets</p>
+                    <canvas id="policyCarbonPrice"></canvas>
+                </div>
+            </div>
+            <div class="chart-grid two-col">
+                <div class="chart-card">
+                    <h3>SDG Progress — Environmental Goals</h3>
+                    <p class="chart-subtitle">% progress toward 2030 targets</p>
+                    <canvas id="policySDG"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Climate Finance Flows</h3>
+                    <p class="chart-subtitle">Billions USD per year — public and private</p>
+                    <canvas id="policyFinance"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <span>Data compiled from IEA, IRENA, UNEP, WHO, World Bank, IUCN, BloombergNEF &mdash; Last updated March 2026</span>
+        <span>Clean World Dashboard v1.0</span>
+    </footer>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
